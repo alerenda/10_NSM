@@ -27,7 +27,6 @@ $ capinfos /pcaps/1_sample.pcap
 ```
 If you have Wireshark installed on your host, such info can be obtained with *Statistics* --> *Capture File Properties*
 
-#### Questions Q1:
 1. How many packets are represented in the file?
 2. What is the file size?
 <details>
@@ -55,17 +54,77 @@ $ tshark -t ad -r /pcaps/1_sample.pcap
 - `-r`: read packets from the specified file
 - `-t`: configure output format of timestamps (ad = absolute date and time of capture)
 
-Get an idea of the granularity of output of full content data analysis by executing the following commands:
 
-- Show only one packet
+
+<details>
+<summary><strong>Output</strong></summary>
+
+```text
+1 2024-03-27 10:50:43.209848   10.0.35.10 ? 44.201.4.198 TCP 74 35249 ? 80 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=2421746720 TSecr=0 WS=128
+2 2024-03-27 10:50:43.272414 44.201.4.198 ? 10.0.35.10   TCP 74 80 ? 35249 [SYN, ACK] Seq=0 Ack=1 Win=62643 Len=0 MSS=1460 SACK_PERM TSval=3367536107 TSecr=2421746720 WS=128
+3 2024-03-27 10:50:43.272568   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=1 Ack=1 Win=64256 Len=0 TSval=2421746783 TSecr=3367536107
+4 2024-03-27 10:50:43.272732   10.0.35.10 ? 44.201.4.198 HTTP 387 GET /smbexec.py HTTP/1.1 
+5 2024-03-27 10:50:43.336056 44.201.4.198 ? 10.0.35.10   TCP 66 80 ? 35249 [ACK] Seq=1 Ack=322 Win=62336 Len=0 TSval=3367536170 TSecr=2421746783
+6 2024-03-27 10:50:43.348077 44.201.4.198 ? 10.0.35.10   TCP 1514 HTTP/1.1 200 OK 
+7 2024-03-27 10:50:43.348088 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [PSH, ACK] Seq=1449 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+8 2024-03-27 10:50:43.348227   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=322 Ack=2897 Win=63488 Len=0 TSval=2421746858 TSecr=3367536182
+9 2024-03-27 10:50:43.348305 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [ACK] Seq=2897 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+10 2024-03-27 10:50:43.348313 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [PSH, ACK] Seq=4345 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+11 2024-03-27 10:50:43.348406   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=322 Ack=5793 Win=63488 Len=0 TSval=2421746859 TSecr=3367536182
+12 2024-03-27 10:50:43.348951 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [ACK] Seq=5793 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+13 2024-03-27 10:50:43.348960 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [PSH, ACK] Seq=7241 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+14 2024-03-27 10:50:43.348967 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [ACK] Seq=8689 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+15 2024-03-27 10:50:43.348973 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [PSH, ACK] Seq=10137 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+16 2024-03-27 10:50:43.348979 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [ACK] Seq=11585 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+17 2024-03-27 10:50:43.348986 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [PSH, ACK] Seq=13033 Ack=322 Win=62336 Len=1448 TSval=3367536182 TSecr=2421746783
+18 2024-03-27 10:50:43.349147   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=322 Ack=8689 Win=61568 Len=0 TSval=2421746859 TSecr=3367536182
+19 2024-03-27 10:50:43.349152   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=322 Ack=11585 Win=59648 Len=0 TSval=2421746859 TSecr=3367536182
+20 2024-03-27 10:50:43.349175   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=322 Ack=14481 Win=57728 Len=0 TSval=2421746859 TSecr=3367536182
+21 2024-03-27 10:50:43.411003 44.201.4.198 ? 10.0.35.10   TCP 1514 80 ? 35249 [ACK] Seq=14481 Ack=322 Win=62336 Len=1448 TSval=3367536245 TSecr=2421746858
+22 2024-03-27 10:50:43.411015 44.201.4.198 ? 10.0.35.10   HTTP 128 HTTP/1.1 200 OK  (text/x-python)
+23 2024-03-27 10:50:43.411145   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=322 Ack=15991 Win=64128 Len=0 TSval=2421746921 TSecr=3367536245
+24 2024-03-27 10:50:43.411787   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [FIN, ACK] Seq=322 Ack=15991 Win=64128 Len=0 TSval=2421746922 TSecr=3367536245
+25 2024-03-27 10:50:43.474696 44.201.4.198 ? 10.0.35.10   TCP 66 80 ? 35249 [FIN, ACK] Seq=15991 Ack=323 Win=62336 Len=0 TSval=3367536309 TSecr=2421746922
+26 2024-03-27 10:50:43.474835   10.0.35.10 ? 44.201.4.198 TCP 66 35249 ? 80 [ACK] Seq=323 Ack=15992 Win=64128 Len=0 TSval=2421746985 TSecr=3367536309
+```
+</details>
+
+
+
+<details>
+
+<summary><em>Comments</em></summary>
+
+- Each row represents an individual captured packet.
+- Packets 1-3 show the TCP three-way handshake.
+- A keen observer would notice packet 4, as it shows an HTTP GET request for `/smbexec.py`.
+- The server responds with an HTTP 200 OK response.
+- The requested file is transferred across multiple TCP segments.
+- Packets 24-26 show the TCP connection termination.
+
+</details>
+
+
+Full content data provide the highest level of detail and can be essential when a security analyst needs to perform an in-depth analysis of network traffic.\
+We will not cover Wireshark and TShark in detail. Instead, we provide a few examples to illustrate how these tools can be used to inspect and analyze captured network traffic. Get an idea of the granularity of output of full content data analysis by executing the following commands:
+
+- Show only one packet, with a  detailed breakdown of its content (Layer 2, 3, 4)
+
 ```bash
 $ tshark -c 1 -Vx -t ad -r /pcaps/1_sample.pcap
 ```
 
 - Packet display filter (filter for HTTP traffic)
+
 ```bash
 $ tshark -Y http -Vx -t ad -r  /pcaps/1_sample.pcap
 ```
+
+
+where:
+
+- V (verbose): display detailed packet information, organized by protocol, including the values of individual header fields.
+- x (hex dump): display the actual captured bytes in hexadecimal and ASCII format.
 
 ## 3. *Extracted content*
 
@@ -94,7 +153,6 @@ Finally, check the actual content of the file
 $ head -n 50 /tmp/1_sample.pcap-extractedfiles/smbexec.py
 ```
 
-#### Questions Q2:
 1. What file was extracted from the HTTP traffic? What does this reveal about the file transfer?
 2. Perform a websearch for the extracted file. Which toolkit does it belong to, and what is its primary functionality?
 
@@ -103,8 +161,10 @@ $ head -n 50 /tmp/1_sample.pcap-extractedfiles/smbexec.py
 
 1. The file `smbexec.py` was transferred to the client over HTTP.
 
-2. `smbexec.py` is part  of Fortra Impacket, a Python toolkit for interacting with network protocols. `smbexec.py` specifically provides remote command execution on Windows systems using SMB. It is commonly used by system administrators, penetration testers, red teams, and attackers as well.
-
+2. `smbexec.py` is part  of Fortra Impacket, a Python toolkit for interacting with network protocols. It is commonly used by system administrators, penetration testers, red teams, and attackers as well (dual-use).
+   - SMB (Server Message Block) is an application-layer protocol primarily used for file sharing, printer sharing, and remote administration.
+   - `smbexec.py` leverages MSRPC (Microsoft Remote Procedure Call) over SMB to execute commands on remote Windows systems, provided that the user has sufficient privileges. This does not necessarily require exploiting a software vulnerability.
+   
 </details>
 
 ## 4. *Transaction data*
@@ -165,7 +225,6 @@ $ jq '[."id.orig_h", ."id.resp_h"]' conn.log
 For each connection, the command outputs a two-element JSON array containing the originator and responder IP addresses, respectively.
 
 
-#### Questions Q3:
 1. Discuss what you can observe from `conn.log`
 2. Discuss what you can observe from `http.log`
 3. Discuss what you can observe from `files.log`
@@ -291,7 +350,6 @@ $ jq 'select(.event_type=="alert")' eve.json
 $ cat fast.log
 ```
 
-#### Questions Q4:
 1. Did the custom rule fire as expected?
 2. Does it match a known artifact or detect a malicious behavior (e.g., file execution)?
 3. What kind of information is provided in eve.json?
