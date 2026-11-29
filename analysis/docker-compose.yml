@@ -1,0 +1,30 @@
+services:
+
+  zeek:
+    image: zeek/zeek:lts
+    working_dir: /out
+    volumes:
+      - ./pcaps:/pcaps:ro
+      - ./output/zeek:/out
+    entrypoint: ["sleep", "infinity"]
+
+  suricata:
+    image: jasonish/suricata:latest
+    working_dir: /out
+    volumes:
+      - ./pcaps:/pcaps:ro
+      - ./output/suricata:/out
+      - suricata-data:/var/lib/suricata
+    command: ["sleep", "infinity"]
+
+  tshark:
+    build:
+      context: .
+      dockerfile: Dockerfile.tshark
+    volumes:
+      - ./pcaps:/pcaps:ro
+      - ./output:/out
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  suricata-data:

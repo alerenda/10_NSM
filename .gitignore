@@ -1,0 +1,14 @@
+.DS_Store
+**/.DS_Store
+analysis/pcaps/2_sample_encrypted.pcap
+
+analysis/output/*
+
+!analysis/output/suricata/
+!analysis/output/zeek/
+
+analysis/output/suricata/*
+analysis/output/zeek/*
+
+!analysis/output/suricata/.gitkeep
+!analysis/output/zeek/.gitkeep

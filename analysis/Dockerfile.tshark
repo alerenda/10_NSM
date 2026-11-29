@@ -1,0 +1,12 @@
+FROM debian:trixie-slim
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        tshark \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -m -u 1000 analyst
+
+USER analyst
+
+ENTRYPOINT ["tshark"]

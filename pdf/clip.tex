@@ -1,0 +1,14 @@
+\usepackage{fancyvrb}
+\usepackage{adjustbox}
+\newsavebox{\codelinebox}
+\let\OriginalFancyVerbFormatLine\FancyVerbFormatLine
+
+\renewcommand{\FancyVerbFormatLine}[1]{%
+  \sbox{\codelinebox}{\OriginalFancyVerbFormatLine{#1}}%
+  \ifdim\wd\codelinebox>\linewidth
+    \clipbox{0pt 0pt {\dimexpr\wd\codelinebox-\linewidth\relax} 0pt}
+      {\usebox{\codelinebox}}%
+  \else
+    \usebox{\codelinebox}%
+  \fi
+}
