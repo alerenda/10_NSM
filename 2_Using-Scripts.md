@@ -162,7 +162,7 @@ In a real investigation, it would be worth deepening the analysis, pivoting on t
 
 So far, we have manually checked the reputation of a downloaded file using its hash. It would be valuable for the analyst to automate this process and receive notifications whenever potentially malicious files are identified.
 
-Zeek provides another optional script, frameworks/files/detect-MHR, which automatically checks file hashes against Team Cymru's Malware Hash Registry (MHR). The script is reported in the following.
+Zeek provides another optional script, `frameworks/files/detect-MHR`, which automatically checks file hashes against Team Cymru's Malware Hash Registry (MHR). The script is reported in the following.
 
 
 ```text
@@ -267,9 +267,9 @@ ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	fuid	file_mime_type	file_desc	pro
 In a nutshell, this example shows that scripts can implement custom analysis logic in response to events, can interact with external services and can generate security notifications.
 
 
-In practice, Zeek can be run with an extended set of capabilities by loading the local.zeek script.
+In practice, Zeek can be run with an extended set of capabilities by loading the `local.zeek` script.
 
-Among the optional scripts loaded by local.zeek in our installation is policy/frameworks/files/detect-MHR.zeek, which enables such automatic malware hash lookups.
+Among the optional scripts loaded by `local.zeek` in our installation is `policy/frameworks/files/detect-MHR.zeek`, which enables such automatic malware hash lookups.
 
 
 
