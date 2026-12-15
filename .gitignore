@@ -12,3 +12,5 @@ analysis/output/zeek/*
 
 !analysis/output/suricata/.gitkeep
 !analysis/output/zeek/.gitkeep
+
+2_Using-Scripts_answers.md
